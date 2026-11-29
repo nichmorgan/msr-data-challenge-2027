@@ -231,4 +231,5 @@ __marimo__/
 AGENTS.md
 scripts/dataset/
 scripts/exports/
+data-exploration/
 argilla_users.json
