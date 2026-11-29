@@ -24,7 +24,7 @@ To keep the population small and well defined, we keep a skill in the study only
     GitSkills stores one row per file occurrence, as Section~\ref{sec:dataset} describes, and the release flag marks one primary per distinct text so copies do not inflate tool frequency.
     This step keeps 1{,}877{,}981 of 3{,}797{,}117 skill-file rows.
   \item We require valid header metadata at the top of the file (\textit{frontmatter\_valid}), and we drop files that fail the check, some of which contain only CSS or are mostly CSS, while the rest do not follow the skill format.
-  A skill file opens with YAML front matter that has a name and a description~\cite{anthropicskills2025}, and GitSkills marks the files whose front matter does not parse, so we use that mark to leave them out~\cite{gitskills2027}.
+  A skill file opens with YAML front matter that has a name and a description\footnote{Equipping Agents for the Real World with Agent Skills. \url{https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills}.}, and GitSkills marks the files whose front matter does not parse, so we use that mark to leave them out~\cite{gitskills2027}.
   This step keeps 1{,}625{,}701 rows.
   \item We keep a file whose name is \textit{skill.md} in any capitalization, the agent-skill file convention.
   After the front-matter filter every remaining name is already \textit{skill.md} up to case, including \textit{SKILL.MD} and \textit{Skill.md}, so this step does not change the count of 1{,}625{,}701.
@@ -95,7 +95,7 @@ We then place each license we found in a freedom group as Section~\ref{sec:freed
 \subsection{License freedom groups}
 \label{sec:freedom}
 
-For RQ2 we group each tool license by the freedom it gives the next recipient, and the groups follow the Free Software Foundation's account of copyleft~\cite{fsfcopyleft} and its comments on particular licenses~\cite{fsflicenselist}.
+For RQ2 we group each tool license by the freedom it gives the next recipient, and the groups follow the Free Software Foundation's account of copyleft and its comments on particular licenses.\footnote{What is Copyleft? \url{https://www.gnu.org/licenses/copyleft.html}. Various Licenses and Comments about Them. \url{https://www.gnu.org/licenses/license-list.html}.}
 
 \begin{itemize}
   \item \textit{permissive} grants use, study, modification, and redistribution, and a modified or combined work may use other terms.
@@ -105,8 +105,8 @@ For RQ2 we group each tool license by the freedom it gives the next recipient, a
   \item \textit{nonfree} withholds at least one of the four freedoms, including a field-of-use limit, a ban on competing commercial use, or a vendor agreement.
 \end{itemize}
 
-Table~\ref{tab:license-category-map} maps the licenses we found onto these groups, and its Reference column links to the Foundation's comment on that license~\cite{fsflicenselist}.
-The BSD row covers the modified BSD license and the FreeBSD license, CC BY is a free license with no copyleft, the Unlicense adds no copyleft, and vendor agreements withhold at least one of the four freedoms~\cite{fsfcopyleft}.
+Table~\ref{tab:license-category-map} maps the licenses we found onto these groups, and its Reference column links to the Foundation's comment on that license.
+The BSD row covers the modified BSD license and the FreeBSD license, CC BY is a free license with no copyleft, the Unlicense adds no copyleft, and vendor agreements withhold at least one of the four freedoms.
 
 \begin{table}[H]
   \centering
