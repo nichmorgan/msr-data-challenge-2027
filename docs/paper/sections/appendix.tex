@@ -1,14 +1,13 @@
 \section{Extended Pipeline}
 
-Fig.~\ref{fig:pipeline-extended} expands Fig.~\ref{fig:pipeline-simple} from Section~\ref{sec:future}.
+Fig.~\ref{fig:pipeline-extended} expands Fig.~\ref{fig:pipeline-simple} from Section~\ref{sec:method}.
 The stages run from top to bottom, and the steps inside each stage run from left to right.
 
 \begin{figure*}[p]
   \centering
   \resizebox{\textwidth}{!}{\input{assets/pipeline-extended}}
   \caption{Extended analysis pipeline for the labeled sample.
-    Stage~1 applies the population filters before the seeded draw. The filters are dedup, frontmatter, skill.md, location, and the JSON-body check.
-    Each stage reads from left to right.
+    Stage~1 applies the population filters. The filters are dedup, frontmatter, skill.md, location, and the JSON-body check.
     The skill-host repository is never the RQ2 license source.}
   \label{fig:pipeline-extended}
 \end{figure*}
