@@ -54,3 +54,7 @@ Schema on dataset `skills`:
 - `manual_details` — one line per marked tool still missing a publisher or repository: `tool | publisher | repository`. Omit the tool name to bind by mark order. Leave a field empty when it is already marked. Repository is a full https project URL, or `none`. Leave the answer blank when every value is marked, or when included is not yes.
 
 Changing settings or the sample requires re-running `argilla_dataset.ipynb`. That notebook deletes `skills` before recreating it.
+
+To dump submitted and discarded responses from the Hub snapshot for offline review, run `uv run python export_argilla_responses.py` from `scripts/`. It writes `exports/argilla_responses.csv` as one row per tool (`tool`, `owner`, `repository`), duplicating response metadata when a skill has multiple tools. Span offsets are discarded. Skill bodies live under `exports/content/` via `content_path` (gitignored). Pipeline transforms are listed in `exports/manipulation_log.md`.
+
+To scan usual status/included conflicts on that CSV, run `uv run python check_argilla_conflicts.py` from `scripts/`. It writes `exports/conflicts.csv`.

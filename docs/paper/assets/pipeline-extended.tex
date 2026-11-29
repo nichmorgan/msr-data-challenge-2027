@@ -1,6 +1,4 @@
-% Extended analysis pipeline drawn as horizontal bands on a five-column grid.
-% Stages stack top to bottom and steps run left to right. The second row of
-% stage 3 runs right to left, which keeps every line free of crossings.
+% Extended analysis pipeline: stages top to bottom; steps left to right.
 \begin{tikzpicture}[
   font=\small\sffamily,
   every node/.style={align=center},
@@ -9,13 +7,7 @@
     rounded corners=1.5pt,
     inner sep=3pt,
     minimum height=9mm,
-    text width=2.6cm
-  },
-  decision/.style={
-    draw,
-    diamond,
-    aspect=2.2,
-    inner sep=0.5pt
+    text width=2.4cm
   },
   stageframe/.style={
     draw,
@@ -28,118 +20,89 @@
     anchor=south east,
     xshift=-2mm
   },
-  exit/.style={font=\scriptsize\sffamily, inner sep=1.5pt},
-  arr/.style={-{Stealth[length=1.8mm]}, semithick},
-  dasharr/.style={-{Stealth[length=1.8mm]}, semithick, densely dashed}
+  arr/.style={-{Stealth[length=1.8mm]}, semithick}
 ]
-  % Column centers.
   \def\cola{0}
-  \def\colb{4}
-  \def\colc{8}
-  \def\cold{12}
-  \def\cole{16}
-  % Row centers.
-  \def\rowpop{0}
-  \def\rowner{-3.05}
-  \def\rownertune{-4.85}
-  \def\rowweb{-7.3}
-  \def\rowrepo{-9.2}
-  \def\rowreuse{-11.1}
-  \def\rowcheck{-12.85}
-  \def\rowlic{-16.1}
-  \def\rowlictune{-17.9}
-  \def\rowfree{-20.5}
+  \def\colb{3.2}
+  \def\colc{6.4}
+  \def\cold{9.6}
+  \def\cole{12.8}
+  \def\colf{16.0}
+  \def\rowload{0}
+  \def\rowfilt{-2.6}
+  \def\rowlab{-5.8}
+  \def\rowown{-9.0}
+  \def\rowlic{-12.2}
+  \def\rowfree{-15.4}
 
-  % ---- 1 Study population ----
-  \node[box] (seed) at (\cola,\rowpop) {Fixed random seed};
-  \node[box] (hf) at (\colb,\rowpop) {Frozen copy of release 3};
-  \node[box] (polars) at (\colc,\rowpop) {Load with Polars};
-  \node[box] (pop) at (\cold,\rowpop) {Apply population rules};
+  \node[box] (seed) at (\cola,\rowload) {Fixed random seed};
+  \node[box] (hf) at (\colb,\rowload) {Frozen copy of release 3};
+  \node[box] (polars) at (\colc,\rowload) {Load with Polars};
   \draw[arr] (seed) -- (hf);
   \draw[arr] (hf) -- (polars);
-  \draw[arr] (polars) -- (pop);
+
+  \node[box] (dedup) at (\cola,\rowfilt) {dedup\_primary};
+  \node[box] (fm) at (\colb,\rowfilt) {frontmatter\_valid};
+  \node[box] (skill) at (\colc,\rowfilt) {skill.md name};
+  \node[box] (loc) at (\cold,\rowfilt) {location\_class};
+  \node[box] (json) at (\cole,\rowfilt) {Drop JSON bodies};
+  \node[box] (pool) at (\colf,\rowfilt) {Sample pool};
+  \draw[arr] (polars.south) -- ($(polars.south)-(0,0.55)$) -| (dedup.north);
+  \draw[arr] (dedup) -- (fm);
+  \draw[arr] (fm) -- (skill);
+  \draw[arr] (skill) -- (loc);
+  \draw[arr] (loc) -- (json);
+  \draw[arr] (json) -- (pool);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(hf)(polars)(pop),
+    \node[stageframe, fit=(seed)(hf)(polars)(dedup)(fm)(skill)(loc)(json)(pool),
           label={[stagelabel]north:1 Study population}] (f1) {};
   \end{scope}
 
-  % ---- 2 Taught-tool extraction ----
-  \node[box] (ner) at (\cola,\rowner) {Relation extraction (labels under study)};
-  \node[box] (acc1) at (\colb,\rowner) {Manually labeled sample (precision, recall, agreement)};
-  \node[decision] (d1) at (\colc,\rowner) {Meets accuracy\\target?};
-  \node[box] (man1) at (\cold,\rowner) {Manual review of gaps};
-  \node[box] (m1) at (\cole,\rowner) {Merge automatic and manual results};
-  \node[box] (tune1) at (\colc,\rownertune) {Adjust labels or cutoff};
-  \draw[arr] (pop.south) -- ($(pop.south |- f1.south)+(0,-4mm)$) -| (ner.north);
-  \draw[arr] (ner) -- (acc1);
-  \draw[arr] (acc1) -- (d1);
-  \draw[arr] (d1.east) -- node[exit, above] {Yes} (man1.west);
-  \draw[arr] (d1.south) -- node[exit, right] {No} (tune1.north);
-  \draw[arr] (man1) -- (m1);
-  \draw[dasharr] (tune1.west) -| (ner.south);
+  \node[box] (sample) at (\cola,\rowlab) {Labeled sample (N=203)};
+  \node[box] (incl) at (\colb,\rowlab) {Inclusion decision};
+  \node[box] (spans) at (\colc,\rowlab) {Tool, publisher, repository spans};
+  \node[box] (manual) at (\cold,\rowlab) {Fill unmarked gaps};
+  \draw[arr] (pool.south) -- ($(pool.south |- f1.south)+(0,-4mm)$) -| (sample.north);
+  \draw[arr] (sample) -- (incl);
+  \draw[arr] (incl) -- (spans);
+  \draw[arr] (spans) -- (manual);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(ner)(acc1)(d1)(man1)(m1)(tune1),
-          label={[stagelabel]north:2 Taught-tool extraction}] (f2) {};
+    \node[stageframe, fit=(sample)(incl)(spans)(manual),
+          label={[stagelabel]north:2 Manual taught-tool labeling}] (f2) {};
   \end{scope}
 
-  % ---- 3 Repository resolution ----
-  \node[decision] (known) at (\cola,\rowrepo) {Already linked\\to a repository?};
-  \node[box] (api) at (\colb,\rowrepo) {Versioning platform search};
-  \node[box] (reason) at (\colc,\rowrepo) {Repository ranking model};
-  \node[decision] (hit) at (\cold,\rowrepo) {Usable repository\\found?};
-  \node[box] (www) at (\cold,\rowweb) {Web search fallback};
-  \coordinate (hitjoin) at (\cole,\rowrepo);
-  \node[box] (skip) at (\cola,\rowreuse) {Reuse same repository};
-  \node[box] (tune2) at (\cold,\rowreuse) {Adjust cutoff};
-  \node[box] (acc2) at (\cole,\rowcheck) {Sample accuracy check};
-  \node[decision] (d2) at (\cold,\rowcheck) {Meets accuracy\\target?};
-  \node[box] (man2) at (\colc,\rowcheck) {Manual review of gaps};
-  \node[box] (join3) at (\colb,\rowcheck) {Continue};
-  \node[box] (m2) at (\cola,\rowcheck) {Merge automatic and manual results};
-  \draw[arr] (m1.south) -- ($(m1.south |- f2.south)+(0,-4mm)$) -| (known.north);
-  \draw[arr] (known.east) -- node[exit, above] {No} (api.west);
-  \draw[arr] (known.south) -- node[exit, right] {Yes} (skip.north);
-  \draw[arr] (api) -- (reason);
-  \draw[arr] (reason) -- (hit);
-  \draw[arr] (hit.north) -- node[exit, right] {No} (www.south);
-  \draw[arr] (hit.east) -- node[exit, above] {Yes} (hitjoin) -- (acc2.north);
-  \draw[semithick] (www.east) -| (hitjoin);
-  \draw[arr] (acc2) -- (d2);
-  \draw[arr] (d2.west) -- node[exit, above] {Yes} (man2.east);
-  \draw[arr] (d2.north) -- node[exit, right] {No} (tune2.south);
-  \draw[dasharr] (tune2.west) -| (reason.south);
-  \draw[arr] (man2) -- (join3);
-  \draw[arr] (skip.east) -| (join3.north);
-  \draw[arr] (join3) -- (m2);
+  \node[box] (owner) at (\cola,\rowown) {Resolve product owner};
+  \node[box] (src) at (\colb,\rowown) {Resolve source repository URL};
+  \node[box] (none) at (\colc,\rowown) {Vendor terms when repository is none};
+  \node[box] (host) at (\cold,\rowown) {Ignore skill-host license};
+  \draw[arr] (manual.south) -- ($(manual.south |- f2.south)+(0,-4mm)$) -| (owner.north);
+  \draw[arr] (owner) -- (src);
+  \draw[arr] (src) -- (none);
+  \draw[arr] (none) -- (host);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(known)(api)(reason)(hit)(www)(skip)(tune2)(acc2)(d2)(man2)(join3)(m2),
-          label={[stagelabel]north:3 Repository resolution}] (f3) {};
+    \node[stageframe, fit=(owner)(src)(none)(host),
+          label={[stagelabel]north:3 Product owner and publisher repository}] (f3) {};
   \end{scope}
 
-  % ---- 4 License discovery ----
-  \node[box] (scan) at (\cola,\rowlic) {Scan repository root for license files};
-  \node[box] (acc3) at (\colb,\rowlic) {Sample accuracy check};
-  \node[decision] (d3) at (\colc,\rowlic) {Meets accuracy\\target?};
-  \node[box] (man3) at (\cold,\rowlic) {Manual review of gaps};
-  \node[box] (m3) at (\cole,\rowlic) {Merge automatic and manual results};
-  \node[box] (tune3) at (\colc,\rowlictune) {Adjust if needed};
-  \draw[arr] (m2) -- (scan);
-  \draw[arr] (scan) -- (acc3);
-  \draw[arr] (acc3) -- (d3);
-  \draw[arr] (d3.east) -- node[exit, above] {Yes} (man3.west);
-  \draw[arr] (d3.south) -- node[exit, right] {No} (tune3.north);
-  \draw[arr] (man3) -- (m3);
-  \draw[dasharr] (tune3.west) -| (scan.south);
+  \node[box] (scan) at (\cola,\rowlic) {Scan source repository for LICENSE};
+  \node[box] (read) at (\colb,\rowlic) {Read license identity};
+  \node[box] (vendor) at (\colc,\rowlic) {Record vendor terms};
+  \node[box] (gap) at (\cold,\rowlic) {Mark unresolved gaps};
+  \draw[arr] (host.south) -- ($(host.south |- f3.south)+(0,-4mm)$) -| (scan.north);
+  \draw[arr] (scan) -- (read);
+  \draw[arr] (read) -- (vendor);
+  \draw[arr] (vendor) -- (gap);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(scan)(acc3)(d3)(man3)(m3)(tune3),
+    \node[stageframe, fit=(scan)(read)(vendor)(gap),
           label={[stagelabel]north:4 License discovery}] (f4) {};
   \end{scope}
 
-  % ---- 5 License freedom grouping ----
-  \node[box] (free) at (\cole,\rowfree) {Group by what the license allows or denies};
-  \draw[arr] (m3) -- (free);
+  \node[box] (score) at (\colb,\rowfree) {Score each license};
+  \node[box] (group) at (\colc,\rowfree) {Group by freedom};
+  \draw[arr] (gap.south) -- ($(gap.south |- f4.south)+(0,-4mm)$) -| (score.north);
+  \draw[arr] (score) -- (group);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(free),
-          label={[stagelabel]north:5 License freedom grouping}] {};
+    \node[stageframe, fit=(score)(group),
+          label={[stagelabel]north:5 Freedom grouping}] (f5) {};
   \end{scope}
 \end{tikzpicture}

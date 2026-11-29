@@ -1,0 +1,71 @@
+\section{Results}
+\label{sec:results}
+
+We report the answers to both research questions on the labeled sample of 203 skills.
+The labeled sample table is in the study repository.\footnote{\url{https://github.com/nichmorgan/msr-data-challenge-2027/blob/main/data/labeled_sample.csv}}
+
+\subsection{Sample and inclusion}
+
+We draw the labeled sample from the study population of 1{,}150{,}790 skill texts in Section~\ref{sec:population}.
+Of the 203 labeled skills, 72 are \textit{yes}, 93 are \textit{not\_tool}, 37 are \textit{not\_english}, and 1 is \textit{not\_skill}.
+None is \textit{not\_plain\_text}, which matches the automatic JSON-body prefilter that removed 0 rows from that population.
+Fig.~\ref{fig:inclusion-reasons} shows the non-included reasons and uses the \textit{included} values defined in Section~\ref{sec:extraction}.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/inclusion-reasons}
+  \caption{Non-included reasons in the labeled sample, counted as distinct skill files.}
+  \label{fig:inclusion-reasons}
+\end{figure}
+
+\textit{not\_tool} is the largest exclusion at 93 skills, and most of those files are still agent skills in form, but they teach a practice or concept rather than a product to call.
+Examples include development philosophies and frameworks such as \textit{atlas-development},\footnote{\url{https://github.com/PouriaRouzrokh/pr-claude-plugins/blob/HEAD/pr/skills/atlas-development/SKILL.md}.}
+triage and frontmatter maintenance such as \textit{triage},\footnote{%
+  \url{https://github.com/weftwiseink/clauthier/blob/HEAD/plugins/cdocs/skills/triage/SKILL.md}
+  and
+  \url{https://github.com/trungtnm/claude-code-utils/blob/HEAD/plugins/skills/triage/SKILL.md}.}
+how to form task commitments such as \textit{forming-cybernetic-commitments},\footnote{\url{https://github.com/EnderMio/cybernetic-goals/blob/HEAD/.agents/skills/forming-cybernetic-commitments/SKILL.md}.}
+and code-clarity or review workflows such as \textit{simplify}\footnote{\url{https://github.com/PM4-SmartFinance/SmartFinance/blob/HEAD/.claude/skills/simplify/SKILL.md}.}
+and \textit{requesting-code-review}.\footnote{%
+  \url{https://github.com/workglow-dev/sec/blob/HEAD/.claude/skills/requesting-code-review/SKILL.md}
+  and
+  \url{https://github.com/diegosouzapw/awesome-omni-skills/blob/HEAD/skills/requesting-code-review/SKILL.md}.}
+Others name only a programming language, a general workflow, or install scaffolding, which Section~\ref{sec:rqs} excludes as collateral.
+\textit{not\_english} covers 37 skills whose bodies are not in English, so we left them out of the English labeling pass, and these include German and Turkish law skills and other non-English instructions in the sample.
+The single \textit{not\_skill} file, \textit{test-skill} under \textit{clawdata/clawdata}, fails the skill definition rather than merely lacking a taught tool.
+We labeled no skill in the sample \textit{not\_plain\_text}, because the prefilter had already left no JSON bodies in the pool.
+Only the 72 \textit{yes} skills contribute taught tools to RQ1.
+
+\subsection{RQ1 tool frequency}
+
+The 72 included skills teach 79 distinct tools, and seven of those tools appear in at least two skills, while the remaining 72 appear in only one skill.
+Fig.~\ref{fig:rq1-top-tools} ranks every tool with frequency at least two.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/rq1-top-tools}
+  \caption{Tools taught in at least two of the 72 included skills, counted as distinct skill files.}
+  \label{fig:rq1-top-tools}
+\end{figure}
+
+GitHub CLI leads with six skills, and git is next with five, while cargo, Flutter, gemini-cli, Next.js, and Vercel each appear in two skills.
+In this sample, ``most often'' is a short head over a long tail of single-skill tools.
+The ranking still follows the tool definition in Section~\ref{sec:rqs}, so we do not count the hosting folder, the skill's own repository, or attribution links as taught tools.
+
+\subsection{RQ2 publisher freedom}
+
+RQ2 takes the 79 tools from RQ1 and groups each by the freedom of its publishing project, and we read that freedom from the source repository license or from vendor terms when there is no public source tree.
+We attribute Jetpack Compose and WorkManager to Google while their source repository is \textit{androidx/androidx}, so both tools share one publishing project for the freedom count.
+Fig.~\ref{fig:rq2-freedom-groups} shows the 77 distinct publishing projects after that merge.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/rq2-freedom-groups}
+  \caption{Publishing projects for RQ1 tools, grouped by license freedom.
+    Unresolved means no public source repository with readable license text and no usable vendor terms.}
+  \label{fig:rq2-freedom-groups}
+\end{figure}
+
+Permissive projects are the largest group with 44, and nonfree projects are next with 13, then unresolved with 11, strong copyleft with 6, weak copyleft with 2, and network copyleft with 1.
+Most publishing projects in the sample grant a permissive license, yet nonfree terms and unresolved cases remain a material share.
+Skill-host repository licenses are not this answer.
