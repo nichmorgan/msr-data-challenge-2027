@@ -23,46 +23,36 @@
   arr/.style={-{Stealth[length=1.8mm]}, semithick}
 ]
   \def\cola{0}
-  \def\colb{3.2}
-  \def\colc{6.4}
-  \def\cold{9.6}
-  \def\cole{12.8}
-  \def\colf{16.0}
-  \def\rowload{0}
-  \def\rowfilt{-2.6}
-  \def\rowlab{-5.8}
-  \def\rowown{-9.0}
-  \def\rowlic{-12.2}
-  \def\rowfree{-15.4}
+  \def\colb{4.0}
+  \def\colc{8.0}
+  \def\cold{12.0}
+  \def\cole{16.0}
+  \def\rowpop{0}
+  \def\rowlab{-3.2}
+  \def\rowcat{-6.4}
+  \def\rowown{-9.6}
+  \def\rowlic{-12.8}
+  \def\rowfree{-16.0}
 
-  \node[box] (seed) at (\cola,\rowload) {Fixed random seed};
-  \node[box] (hf) at (\colb,\rowload) {Frozen copy of release 3};
-  \node[box] (polars) at (\colc,\rowload) {Load with Polars};
-  \draw[arr] (seed) -- (hf);
-  \draw[arr] (hf) -- (polars);
-
-  \node[box] (dedup) at (\cola,\rowfilt) {dedup\_primary};
-  \node[box] (fm) at (\colb,\rowfilt) {frontmatter\_valid};
-  \node[box] (skill) at (\colc,\rowfilt) {skill.md name};
-  \node[box] (loc) at (\cold,\rowfilt) {location\_class};
-  \node[box] (json) at (\cole,\rowfilt) {Drop JSON bodies};
-  \node[box] (pool) at (\colf,\rowfilt) {Sample pool};
-  \draw[arr] (polars.south) -- ($(polars.south)-(0,0.55)$) -| (dedup.north);
+  \node[box] (dedup) at (\cola,\rowpop) {dedup\_primary};
+  \node[box] (fm) at (\colb,\rowpop) {frontmatter\_valid};
+  \node[box] (skill) at (\colc,\rowpop) {skill.md name};
+  \node[box] (loc) at (\cold,\rowpop) {location\_class};
+  \node[box] (json) at (\cole,\rowpop) {Drop JSON bodies};
   \draw[arr] (dedup) -- (fm);
   \draw[arr] (fm) -- (skill);
   \draw[arr] (skill) -- (loc);
   \draw[arr] (loc) -- (json);
-  \draw[arr] (json) -- (pool);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(seed)(hf)(polars)(dedup)(fm)(skill)(loc)(json)(pool),
+    \node[stageframe, fit=(dedup)(fm)(skill)(loc)(json),
           label={[stagelabel]north:1 Study population}] (f1) {};
   \end{scope}
 
   \node[box] (sample) at (\cola,\rowlab) {Labeled sample (N=203)};
   \node[box] (incl) at (\colb,\rowlab) {Inclusion decision};
-  \node[box] (spans) at (\colc,\rowlab) {Tool, publisher, repository spans};
+  \node[box] (spans) at (\colc,\rowlab) {Tool, owner, repository spans};
   \node[box] (manual) at (\cold,\rowlab) {Fill unmarked gaps};
-  \draw[arr] (pool.south) -- ($(pool.south |- f1.south)+(0,-4mm)$) -| (sample.north);
+  \draw[arr] (json.south) -- ($(json.south |- f1.south)+(0,-4mm)$) -| (sample.north);
   \draw[arr] (sample) -- (incl);
   \draw[arr] (incl) -- (spans);
   \draw[arr] (spans) -- (manual);
@@ -71,38 +61,39 @@
           label={[stagelabel]north:2 Manual taught-tool labeling}] (f2) {};
   \end{scope}
 
+  \node[box] (category) at (\cola,\rowcat) {Assign one tool category};
+  \draw[arr] (manual.south) -- ($(manual.south |- f2.south)+(0,-4mm)$) -| (category.north);
+  \begin{scope}[on background layer]
+    \node[stageframe, fit=(category),
+          label={[stagelabel]north:3 Tool categories}] (f3) {};
+  \end{scope}
+
   \node[box] (owner) at (\cola,\rowown) {Resolve product owner};
   \node[box] (src) at (\colb,\rowown) {Resolve source repository URL};
   \node[box] (none) at (\colc,\rowown) {Vendor terms when repository is none};
-  \node[box] (host) at (\cold,\rowown) {Ignore skill-host license};
-  \draw[arr] (manual.south) -- ($(manual.south |- f2.south)+(0,-4mm)$) -| (owner.north);
+  \draw[arr] (category.south) -- ($(category.south |- f3.south)+(0,-4mm)$) -| (owner.north);
   \draw[arr] (owner) -- (src);
   \draw[arr] (src) -- (none);
-  \draw[arr] (none) -- (host);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(owner)(src)(none)(host),
-          label={[stagelabel]north:3 Product owner and publisher repository}] (f3) {};
+    \node[stageframe, fit=(owner)(src)(none),
+          label={[stagelabel]north:4 Product owner and publisher repository}] (f4) {};
   \end{scope}
 
-  \node[box] (scan) at (\cola,\rowlic) {Scan source repository for LICENSE};
-  \node[box] (read) at (\colb,\rowlic) {Read license identity};
-  \node[box] (vendor) at (\colc,\rowlic) {Record vendor terms};
-  \node[box] (gap) at (\cold,\rowlic) {Mark unresolved gaps};
-  \draw[arr] (host.south) -- ($(host.south |- f3.south)+(0,-4mm)$) -| (scan.north);
-  \draw[arr] (scan) -- (read);
-  \draw[arr] (read) -- (vendor);
-  \draw[arr] (vendor) -- (gap);
+  \node[box] (read) at (\cola,\rowlic) {Read the license manually};
+  \node[box] (gap) at (\colb,\rowlic) {Mark unresolved gaps};
+  \draw[arr] (none.south) -- ($(none.south |- f4.south)+(0,-4mm)$) -| (read.north);
+  \draw[arr] (read) -- (gap);
   \begin{scope}[on background layer]
-    \node[stageframe, fit=(scan)(read)(vendor)(gap),
-          label={[stagelabel]north:4 License discovery}] (f4) {};
+    \node[stageframe, fit=(read)(gap),
+          label={[stagelabel]north:5 License discovery}] (f5) {};
   \end{scope}
 
-  \node[box] (score) at (\colb,\rowfree) {Score each license};
-  \node[box] (group) at (\colc,\rowfree) {Group by freedom};
-  \draw[arr] (gap.south) -- ($(gap.south |- f4.south)+(0,-4mm)$) -| (score.north);
+  \node[box] (score) at (\cola,\rowfree) {Score each license};
+  \node[box] (group) at (\colb,\rowfree) {Group by freedom};
+  \draw[arr] (gap.south) -- ($(gap.south |- f5.south)+(0,-4mm)$) -| (score.north);
   \draw[arr] (score) -- (group);
   \begin{scope}[on background layer]
     \node[stageframe, fit=(score)(group),
-          label={[stagelabel]north:5 Freedom grouping}] (f5) {};
+          label={[stagelabel]north:6 Freedom grouping}] (f6) {};
   \end{scope}
 \end{tikzpicture}
