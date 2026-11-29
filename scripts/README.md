@@ -40,17 +40,17 @@ Public derivative dataset: [`nichmorgan/gitskills-msr27`](https://huggingface.co
 
 Push or update that Hub dataset from Argilla, not with a local `hf upload`. Paste `HF_TOKEN` and `HF_DATASET_ID` from `.env` into Argilla’s Hub fields. Keep a write-capable token at https://huggingface.co/settings/tokens if you need to rotate one.
 
-Run the notebooks from `scripts/` so `tool_extraction` and `./dataset` resolve:
+Run the notebooks from `scripts/` so `tool_extraction` and `./dataset` resolve.
 
-1. `argilla_users.ipynb` — create users from `argilla_users.json` and add them to workspace `default`
-2. `argilla_dataset.ipynb` — delete dataset `skills` if it exists, recreate it, and log a 5000-row sample (`SEED` from `tool_extraction.py`)
+1. `argilla_users.ipynb` creates users from `argilla_users.json` and adds them to workspace `default`.
+2. `argilla_dataset.ipynb` deletes dataset `skills` if it exists, recreates it, and logs a 5000-row sample. The seed comes from `tool_extraction.py`.
 
 `argilla_client.py` loads the env vars and connects to workspace `default`.
 
 Schema on dataset `skills`:
 
-- `included` — `yes`, `not_plain_text`, `not_english`, `not_skill`, or `not_tool`
-- `mentions` — spans on `content` with labels `tool`, `publisher`, or `repository`
-- `manual_details` — one line per marked tool still missing a publisher or repository: `tool | publisher | repository`. Omit the tool name to bind by mark order. Leave a field empty when it is already marked. Repository is a full https project URL, or `none`. Leave the answer blank when every value is marked, or when included is not yes.
+- `included` is `yes`, `not_plain_text`, `not_english`, `not_skill`, or `not_tool`.
+- `mentions` are spans on `content` with labels `tool`, `publisher`, or `repository`.
+- `manual_details` is one line per marked tool still missing a publisher or repository, `tool | publisher | repository`. Omit the tool name to bind by mark order. Leave a field empty when it is already marked. Repository is a full https project URL, or `none`. Leave the answer blank when every value is marked, or when included is not yes.
 
 Changing settings or the sample requires re-running `argilla_dataset.ipynb`. That notebook deletes `skills` before recreating it.

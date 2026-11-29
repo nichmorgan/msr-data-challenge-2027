@@ -1,0 +1,101 @@
+\begin{tikzpicture}
+\begin{axis}[
+  scale only axis,
+  width=0.58\columnwidth,
+  height=7.6cm,
+  xmin=0,
+  xmax=18,
+  ymin=0.45,
+  ymax=13.55,
+  xtick={0,5,10,15},
+  xlabel={projects},
+  ylabel={},
+  ytick={1,...,13},
+  yticklabels={
+    code search,
+    language library,
+    collaboration tool,
+    version control,
+    build tool,
+    browser automation,
+    operations tool,
+    model client,
+    cloud platform,
+    security tool,
+    application framework,
+    data tool,
+    domain product,
+  },
+  yticklabel style={font=\scriptsize, anchor=east},
+  xticklabel style={font=\scriptsize},
+  clip=false,
+  legend style={
+    font=\scriptsize,
+    legend columns=2,
+    at={(0.5,-0.22)},
+    anchor=north,
+    draw=none,
+    /tikz/every even column/.append style={column sep=0.8em}
+  },
+  legend cell align=left,
+]
+\fill[blue!75, draw=blue!50!black] (axis cs:0,12.72) rectangle (axis cs:8,13.28);
+\fill[black!40, draw=black!65] (axis cs:8,12.72) rectangle (axis cs:13,13.28);
+\fill[red!70, draw=red!45!black] (axis cs:13,12.72) rectangle (axis cs:14,13.28);
+\fill[red!55!yellow, draw=red!40!black] (axis cs:14,12.72) rectangle (axis cs:15,13.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,11.72) rectangle (axis cs:6,12.28);
+\fill[red!55!yellow, draw=red!40!black] (axis cs:6,11.72) rectangle (axis cs:9,12.28);
+\fill[red!70, draw=red!45!black] (axis cs:9,11.72) rectangle (axis cs:11,12.28);
+\fill[black!40, draw=black!65] (axis cs:11,11.72) rectangle (axis cs:13,12.28);
+\fill[green!55!black, draw=green!35!black] (axis cs:13,11.72) rectangle (axis cs:14,12.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,10.72) rectangle (axis cs:10,11.28);
+\fill[red!70, draw=red!45!black] (axis cs:10,10.72) rectangle (axis cs:11,11.28);
+\fill[green!55!black, draw=green!35!black] (axis cs:11,10.72) rectangle (axis cs:12,11.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,9.72) rectangle (axis cs:4,10.28);
+\fill[red!70, draw=red!45!black] (axis cs:4,9.72) rectangle (axis cs:5,10.28);
+\fill[red!70, draw=red!45!black] (axis cs:0,8.72) rectangle (axis cs:3,9.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:3,8.72) rectangle (axis cs:5,9.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,7.72) rectangle (axis cs:2,8.28);
+\fill[red!70, draw=red!45!black] (axis cs:2,7.72) rectangle (axis cs:4,8.28);
+\fill[magenta!80, draw=magenta!45!black] (axis cs:4,7.72) rectangle (axis cs:5,8.28);
+\fill[red!70, draw=red!45!black] (axis cs:0,6.72) rectangle (axis cs:2,7.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:2,6.72) rectangle (axis cs:3,7.28);
+\fill[black!40, draw=black!65] (axis cs:3,6.72) rectangle (axis cs:4,7.28);
+\fill[red!55!yellow, draw=red!40!black] (axis cs:4,6.72) rectangle (axis cs:5,7.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,5.72) rectangle (axis cs:3,6.28);
+\fill[black!40, draw=black!65] (axis cs:3,5.72) rectangle (axis cs:4,6.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,4.72) rectangle (axis cs:3,5.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,3.72) rectangle (axis cs:2,4.28);
+\fill[red!55!yellow, draw=red!40!black] (axis cs:2,3.72) rectangle (axis cs:3,4.28);
+\fill[black!40, draw=black!65] (axis cs:0,2.72) rectangle (axis cs:2,3.28);
+\fill[red!70, draw=red!45!black] (axis cs:2,2.72) rectangle (axis cs:3,3.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,1.72) rectangle (axis cs:2,2.28);
+\fill[blue!75, draw=blue!50!black] (axis cs:0,0.72) rectangle (axis cs:1,1.28);
+\node[font=\tiny, anchor=west] at (axis cs:15,13) {15};
+\node[font=\tiny, anchor=west] at (axis cs:14,12) {14};
+\node[font=\tiny, anchor=west] at (axis cs:12,11) {12};
+\node[font=\tiny, anchor=west] at (axis cs:5,10) {5};
+\node[font=\tiny, anchor=west] at (axis cs:5,9) {5};
+\node[font=\tiny, anchor=west] at (axis cs:5,8) {5};
+\node[font=\tiny, anchor=west] at (axis cs:5,7) {5};
+\node[font=\tiny, anchor=west] at (axis cs:4,6) {4};
+\node[font=\tiny, anchor=west] at (axis cs:3,5) {3};
+\node[font=\tiny, anchor=west] at (axis cs:3,4) {3};
+\node[font=\tiny, anchor=west] at (axis cs:3,3) {3};
+\node[font=\tiny, anchor=west] at (axis cs:2,2) {2};
+\node[font=\tiny, anchor=west] at (axis cs:1,1) {1};
+% Legend follows the global freedom totals, largest first.
+\addlegendimage{fill=blue!75, draw=blue!50!black, area legend}
+\addlegendentry{permissive}
+\addlegendimage{fill=red!70, draw=red!45!black, area legend}
+\addlegendentry{nonfree}
+\addlegendimage{fill=black!40, draw=black!65, area legend}
+\addlegendentry{unresolved}
+\addlegendimage{fill=red!55!yellow, draw=red!40!black, area legend}
+\addlegendentry{strong copyleft}
+\addlegendimage{fill=green!55!black, draw=green!35!black, area legend}
+\addlegendentry{weak copyleft}
+\addlegendimage{fill=magenta!80, draw=magenta!45!black, area legend}
+\addlegendentry{network copyleft}
+\end{axis}
+\end{tikzpicture}
