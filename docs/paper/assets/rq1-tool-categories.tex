@@ -1,0 +1,51 @@
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  scale only axis,
+  width=0.58\columnwidth,
+  height=8.2cm,
+  bar width=6pt,
+  enlarge y limits={abs=0.45},
+  xmin=0,
+  xmax=18,
+  xtick={0,5,10,15},
+  xlabel={skills},
+  ylabel={},
+  ytick={1,...,13},
+  yticklabels={
+    code search,
+    language library,
+    collaboration tool,
+    security tool,
+    build tool,
+    operations tool,
+    browser automation,
+    model client,
+    cloud platform,
+    data tool,
+    version control,
+    application framework,
+    domain product
+  },
+  yticklabel style={font=\scriptsize, anchor=east},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  nodes near coords align={horizontal},
+]
+\addplot[fill=blue!55, draw=blue!70!black] coordinates {
+  (1,1)
+  (2,2)
+  (2,3)
+  (3,4)
+  (3,5)
+  (4,6)
+  (4,7)
+  (6,8)
+  (6,9)
+  (7,10)
+  (10,11)
+  (12,12)
+  (15,13)
+};
+\end{axis}
+\end{tikzpicture}

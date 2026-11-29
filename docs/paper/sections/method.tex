@@ -51,6 +51,29 @@ For each of those tools we record three roles.
   \item The \emph{skill host} is the repository that stores the skill file. It is never the product owner, and its license is never the RQ2 license.
 \end{itemize}
 
+\subsection{Tool categories}
+\label{sec:tool-categories}
+
+Each taught tool also receives one tool category, the kind of product it is, and we assign that category manually from the skill description.
+When the stored skill text is absent, we assign the category from the skill path and the product name.
+A skill counts once for a category when it teaches at least one tool in that category, so git and GitHub CLI in one skill count once for version control, and a skill that teaches tools in two categories counts in both.
+
+\begin{itemize}
+  \item \textit{version control} covers products for commits, pull requests, and git forges, such as git, GitHub CLI, and tea-cli.
+  \item \textit{build tool} covers compilers, linters, and package builds, such as cargo, clippy, and LLVM.
+  \item \textit{application framework} covers UI and application frameworks and their component libraries, such as Flutter, Next.js, and Jetpack Compose.
+  \item \textit{cloud platform} covers hosted platforms and their service SDKs, such as Vercel, Azure, and Firebase.
+  \item \textit{model client} covers products that call or host a model, such as gemini-cli, claude-code, and OpenRouter.
+  \item \textit{data tool} covers databases, query languages, transformation tools, and plotting libraries, such as DuckDB, dbt, and ggplot2.
+  \item \textit{browser automation} covers products that drive or measure a browser, such as playwright and Chrome DevTools.
+  \item \textit{security tool} covers offensive, forensic, and secrets products, such as Mimikatz, Plaso, and 1Password.
+  \item \textit{operations tool} covers containers, CI health, and error monitoring, such as Docker Compose, SonarCloud, and Sentry.
+  \item \textit{collaboration tool} covers chat, issue trackers, and CRM products, such as Slack, Linear, and Attio.
+  \item \textit{code search} covers products that search a codebase, such as ripgrep.
+  \item \textit{language library} covers a programming library the skill teaches the agent to call, such as dotnet-channels and Telethon.
+  \item \textit{domain product} covers a product built for one application area, such as build123d, FarmRTK, and the Shopify AI toolkit.
+\end{itemize}
+
 \subsection{License text}
 
 When a tool has a source repository URL, we open that repository and read the license manually.
