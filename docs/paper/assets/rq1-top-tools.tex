@@ -1,0 +1,38 @@
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.95\columnwidth,
+  height=5.8cm,
+  bar width=8pt,
+  enlarge y limits={abs=0.55},
+  xmin=0,
+  xmax=7,
+  xtick={0,1,2,3,4,5,6},
+  xlabel={skills},
+  ylabel={},
+  ytick={1,...,7},
+  yticklabels={
+    Vercel,
+    Next.js,
+    gemini-cli,
+    Flutter,
+    cargo,
+    git,
+    GitHub CLI
+  },
+  yticklabel style={font=\scriptsize, anchor=east},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  nodes near coords align={horizontal},
+]
+\addplot[fill=blue!55, draw=blue!70!black] coordinates {
+  (2,1)
+  (2,2)
+  (2,3)
+  (2,4)
+  (2,5)
+  (5,6)
+  (6,7)
+};
+\end{axis}
+\end{tikzpicture}

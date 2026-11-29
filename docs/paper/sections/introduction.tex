@@ -1,9 +1,12 @@
 \section{Introduction}
 
-A skill file tells a coding agent how to carry out a task, and its instructions can name outside products such as packages, developer tools, and hosted services.
-GitSkills~\cite{gitskills2027} collects the public GitHub skill files written in Anthropic's agent-skill format as they stood in July 2026.
-We use it to study which products these files teach agents to use and how the projects that publish those products are licensed.
-
-This paper defines the study population, describes how taught tools are extracted, and presents the first checks of the data and of the extraction models.
-Both research questions remain open, and Section~\ref{sec:future} describes the analyses required to answer them.
-Our code and notebooks are kept in the study repository.\footnote{\url{https://github.com/nichmorgan/msr-data-challenge-2027}}
+Coding agents read skill files for task instructions, and a skill can name a package, a developer tool, or a hosted service without quoting that product's license.
+The file points at the product, and the license has to be read from the project that publishes it.
+GitSkills~\cite{gitskills2027} collects the public GitHub files written in Anthropic's agent-skill format as they stood in July 2026.
+We use that collection to ask which products the files teach most often, and what freedom the license of each publishing project gives.
+Section~\ref{sec:method} states how we select skills and how we manually label a taught tool.
+Section~\ref{sec:results} reports those answers for the labeled sample.
+The study repository holds our code, our notebooks, and the labeled sample table.\footnote{%
+  \url{https://github.com/nichmorgan/msr-data-challenge-2027}.
+  Labeled sample table at
+  \url{https://github.com/nichmorgan/msr-data-challenge-2027/blob/main/data/labeled_sample.csv}.}

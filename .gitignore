@@ -227,6 +227,8 @@ __marimo__/
 **/.build/
 **/.out/
 .cursor/
+.audit/
 AGENTS.md
 scripts/dataset/
+scripts/exports/
 argilla_users.json
