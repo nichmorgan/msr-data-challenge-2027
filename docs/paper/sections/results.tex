@@ -48,24 +48,61 @@ Fig.~\ref{fig:rq1-top-tools} ranks every tool with frequency at least two.
   \label{fig:rq1-top-tools}
 \end{figure}
 
-GitHub CLI leads with six skills, and git is next with five, while cargo, Flutter, gemini-cli, Next.js, and Vercel each appear in two skills.
+GitHub CLI\footnote{\url{https://github.com/cli/cli}.} leads with six skills, and git\footnote{\url{https://github.com/git/git}.} is next with five, while cargo\footnote{\url{https://github.com/rust-lang/cargo}.}, Flutter\footnote{\url{https://github.com/flutter/flutter}.}, gemini-cli\footnote{\url{https://github.com/google-gemini/gemini-cli}.}, Next.js\footnote{\url{https://github.com/vercel/next.js}.}, and Vercel\footnote{\url{https://github.com/vercel/vercel}.} each appear in two skills.
 In this sample, ``most often'' is a short head over a long tail of single-skill tools.
 The ranking still follows the tool definition in Section~\ref{sec:rqs}, so we do not count the hosting folder, the skill's own repository, or attribution links as taught tools.
+
+\subsection{Tool categories}
+
+We place each of the 79 tools in one tool category, as Section~\ref{sec:tool-categories} defines, and we count a skill once for each category it teaches.
+Fig.~\ref{fig:rq1-tool-categories} shows those skill counts.
+Domain products are the largest group with 15 skills, and application frameworks are next with 12.
+One skill can fall in more than one category, so the bars sum to 75 across the 72 skills.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/rq1-tool-categories}
+  \caption{Skills that teach at least one tool in each category, counted as distinct skill files.}
+  \label{fig:rq1-tool-categories}
+\end{figure}
 
 \subsection{RQ2 publisher freedom}
 
 RQ2 takes the 79 tools from RQ1 and groups each by the freedom of its publishing project, and we read that freedom from the source repository license or from vendor terms when there is no public source tree.
-We attribute Jetpack Compose and WorkManager to Google while their source repository is \textit{androidx/androidx}, so both tools share one publishing project for the freedom count.
-Fig.~\ref{fig:rq2-freedom-groups} shows the 77 distinct publishing projects after that merge.
+We attribute Jetpack Compose and WorkManager to Google while their source repository is \textit{androidx/androidx},\footnote{\url{https://github.com/androidx/androidx}.} so both tools share one publishing project for the freedom count.
+Fig.~\ref{fig:rq2-freedom-totals} counts the 77 publishing projects by the freedom of their license.
+
+\begin{figure}[H]
+  \centering
+  \input{assets/rq2-freedom-totals}
+  \caption{Publishing projects for RQ1 tools, grouped by license freedom.
+    Unresolved means no public source repository with readable license text and no usable vendor terms.}
+  \label{fig:rq2-freedom-totals}
+\end{figure}
+
+Permissive projects are the largest group, 44 of the 77, and they appear in every tool category except collaboration.
+Application frameworks account for 10 of those 44, and domain products account for 8.
+Nonfree projects are next with 13.
+Three of them are cloud platforms, two are model clients, two are operations tools, and two are data tools.
+The other four are one domain product, one application framework, one security tool, and one collaboration tool.
+Eleven projects stay unresolved, and five of those eleven are domain products, with two data tools and two collaboration tools among the rest.
+Strong copyleft accounts for six projects.
+Three of the six are data tools, and git is the one version-control project in that group.
+Weak copyleft accounts for two projects, Qt\footnote{\url{https://github.com/qt/qt}.} and DESeq2\footnote{\url{https://github.com/mikelove/DESeq2}.}.
+Network copyleft accounts for one project, the model client codex-webui\footnote{\url{https://github.com/LimLLL/codex-webui}.}.
+Fig.~\ref{fig:rq2-freedom-groups} draws the same 77 projects again, with one bar per tool category and the license freedom as the color of each segment.
 
 \begin{figure}[H]
   \centering
   \input{assets/rq2-freedom-groups}
-  \caption{Publishing projects for RQ1 tools, grouped by license freedom.
+  \caption{Publishing projects for RQ1 tools, one bar per tool category.
+    Color is the license freedom.
     Unresolved means no public source repository with readable license text and no usable vendor terms.}
   \label{fig:rq2-freedom-groups}
 \end{figure}
 
-Permissive projects are the largest group with 44, and nonfree projects are next with 13, then unresolved with 11, strong copyleft with 6, weak copyleft with 2, and network copyleft with 1.
+The domain-product bar is the longest, with 15 projects, eight of them permissive and five unresolved.
+The data-tool bar is next with 14 projects, six permissive and three strong copyleft.
+The application-framework bar holds 12 projects, ten of them permissive.
 Most publishing projects in the sample grant a permissive license, yet nonfree terms and unresolved cases remain a material share.
 Skill-host repository licenses are not this answer.

@@ -1,0 +1,80 @@
+tool,category
+1Password,security tool
+@reduxjs/toolkit,application framework
+AKS,cloud platform
+Angular,application framework
+Ansible Devtools,operations tool
+AppLens,operations tool
+Attio,collaboration tool
+Azure,cloud platform
+Blotato,domain product
+Chrome DevTools,browser automation
+DESeq2,data tool
+Docker Compose,operations tool
+DuckDB,data tool
+EnhancedVolcano,data tool
+FarmRTK,domain product
+Firebase,cloud platform
+Flutter,application framework
+GitHub CLI,version control
+Goldsky Compose,data tool
+Iceberg,data tool
+Impacket,security tool
+Jetpack Compose,application framework
+KQL,data tool
+LLVM,build tool
+Membrane CLI,domain product
+Mimikatz,security tool
+Next.js,application framework
+OpenRouter,model client
+Plaso,security tool
+Polaris,data tool
+Q402,domain product
+Qt,application framework
+React,application framework
+Rubeus,security tool
+ScyllaDB,data tool
+Slotify,domain product
+SonarCloud,operations tool
+Spotify-player,domain product
+Spring Boot,application framework
+StyleSeed,application framework
+SyncFusion Essential Studio,application framework
+Tailwind CSS,application framework
+Telethon,language library
+Vercel,cloud platform
+WorkManager,application framework
+aai,domain product
+azure-sdk-for-js,cloud platform
+build123d,domain product
+cargo,build tool
+claude-code,model client
+clippy,build tool
+codex-webui,model client
+commcare-connect,domain product
+dbt,data tool
+dotnet-channels,language library
+fast-browser-use,browser automation
+gemini-cli,model client
+gget,data tool
+ggplot2,data tool
+ggrepel,data tool
+git,version control
+kairos,domain product
+lansenger-cli,domain product
+lansenger-sdk,domain product
+lindy,domain product
+linear-mcp,collaboration tool
+llama-cpp-python,model client
+matplotlib,data tool
+moltbook-cli,domain product
+playwright,browser automation
+powerbi,data tool
+puppeteer,browser automation
+ripgrep,code search
+sentry,operations tool
+shadcn/ui,application framework
+shopify ai toolkit,domain product
+slack-mcp,collaboration tool
+tea-cli,version control
+terrain-model-generation,domain product
