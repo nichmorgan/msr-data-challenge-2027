@@ -1,5 +1,3 @@
-"""Scan exports/argilla_responses.csv for usual status/included conflicts."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -35,8 +33,6 @@ def find_conflicts(df: pd.DataFrame) -> pd.DataFrame:
         [df["record_id"], df["annotator_username"]]
     ).transform("any")
 
-    # submitted + exclusion labels is schema-valid; do not flag it.
-    # An empty tool row is fine when another row of the same response has a tool.
     masks = {
         "discarded_yes": (status == "discarded") & (included == "yes"),
         "exclusion_with_tool": (included != "yes") & tool_present,

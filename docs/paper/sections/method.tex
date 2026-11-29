@@ -3,12 +3,12 @@
 
 We analyze the local copy of GitSkills with Python and Polars DataFrames.
 We use the skill-file table and the repository table from Section~\ref{sec:dataset}, and we leave the companion-file table and the collection notes out of the analysis.
-Each notebook sets one shared random seed when it loads the tables, and every sampled draw we report uses a fixed seed, so a rerun returns the same rows.
+Each notebook sets one shared random seed when it loads the tables.
 
 \subsection{Study population}
 \label{sec:population}
 
-To keep the population small and well defined, we keep a skill in the study only when every rule below holds, whatever its body length, and we run the filters in the study notebook \textit{argilla\_dataset.ipynb} before the seeded draw.
+To keep the population small and well defined, we keep a skill in the study only when every rule below holds, whatever its body length, and we run the filters in the study notebook \textit{argilla\_dataset.ipynb} before the labeled sample.
 
 \begin{itemize}
   \item We count the text once, so we leave out copies of the same skill (\textit{dedup\_primary}).
@@ -17,7 +17,8 @@ To keep the population small and well defined, we keep a skill in the study only
   \item We require valid header metadata at the top of the file (\textit{frontmatter\_valid}), and we drop files that fail the check, some of which contain only CSS or are mostly CSS, while the rest do not follow the skill format.
   A skill file opens with YAML front matter that has a name and a description~\cite{anthropicskills2025}, and GitSkills marks the files whose front matter does not parse, so we use that mark to leave them out~\cite{gitskills2027}.
   This step keeps 1{,}625{,}701 rows.
-  \item We require the file name to be \textit{SKILL.md} or \textit{skill.md}, the agent-skill file convention, and after the prior filters every remaining row already used that name, so the count stays 1{,}625{,}701.
+  \item We keep a file whose name is \textit{skill.md} in any capitalization, the agent-skill file convention.
+  After the front-matter filter every remaining name is already \textit{skill.md} up to case, including \textit{SKILL.MD} and \textit{Skill.md}, so this step does not change the count of 1{,}625{,}701.
   \item We keep a file when it sits in the usual skill folder under \textit{.claude/skills} or in another skills directory, where \textit{location\_class} is \textit{canonical} or \textit{skills-dir}, so incidental paths stay out, and this step keeps 1{,}150{,}790 rows.
   \item We require a non-empty prose body, and we drop bodies that Polars parses as JSON, because JSON is configuration and the study keeps skill instructions, while we do not auto-filter CSS.
     That JSON check removed 0 rows under these rules, so the study population and sample pool are 1{,}150{,}790 distinct skill texts.
@@ -26,7 +27,7 @@ To keep the population small and well defined, we keep a skill in the study only
 \subsection{Taught-tool labeling}
 \label{sec:extraction}
 
-The labeled sample of 203 skills is a seeded draw from the study population with seed~$42$, taken in \textit{argilla\_dataset.ipynb} after the filters above, and we manually label each skill and enter the labels with Argilla.\footnote{Argilla is an open-source tool for labeling data. \url{https://argilla.io}}
+We manually label 203 skills from that population and enter the labels with Argilla.\footnote{Argilla is an open-source tool for labeling data. \url{https://argilla.io}}
 
 A skill is left out under one of these labels.
 
@@ -79,6 +80,7 @@ A skill counts once for a category when it teaches at least one tool in that cat
 When a tool has a source repository URL, we open that repository and read the license manually.
 When a tool has no repository, we look for a website named for that tool in the skill, or we search the web for a license statement about the tool.
 A tool with no license text we can read stays unresolved.
+When the recorded license string is not found, the project stays unresolved, and we do not infer a license from the repository URL.
 We then place each license we found in a freedom group as Section~\ref{sec:freedom} describes.
 
 \subsection{License freedom groups}

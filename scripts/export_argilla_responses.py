@@ -1,9 +1,3 @@
-"""Export submitted and discarded Argilla responses from the Hub snapshot to CSV.
-
-One output row per tool (response metadata duplicated). Span offsets are discarded;
-only labeled text is kept, merged with manual_details by mark order.
-"""
-
 from __future__ import annotations
 
 import io
@@ -94,7 +88,6 @@ def _normalize_field(value: str | None) -> str:
 
 
 def _span_texts(mentions, content: str) -> tuple[list[str], list[str], list[str]]:
-    """Ordered tool / publisher / repository texts from spans (no offsets)."""
     tools: list[str] = []
     publishers: list[str] = []
     repositories: list[str] = []
@@ -133,7 +126,6 @@ def _parse_manual_lines(manual: str) -> list[tuple[str, str, str]]:
         while len(parts) < 3:
             parts.append("")
         tool, owner, repository = parts[0], parts[1], parts[2]
-        # Trailing junk after a third pipe (e.g. "...url|") becomes ignored.
         lines.append(
             (
                 _normalize_field(tool),
